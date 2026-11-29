@@ -1,0 +1,123 @@
+<UserControl x:Class="PcVerim.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:PcVerim.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,28,32,32">
+            <DockPanel>
+                <Button x:Name="RefreshBtn" DockPanel.Dock="Right" Click="Refresh_Click" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE72C;" Style="{StaticResource Icon}" FontSize="13"/>
+                        <TextBlock Text="Yeniden incele" Margin="8,0,0,0"/>
+                    </StackPanel>
+                </Button>
+                <StackPanel>
+                    <TextBlock Text="Genel bakış" Style="{StaticResource H1}"/>
+                    <TextBlock x:Name="SubTitle" Style="{StaticResource Muted}" Margin="0,4,0,0" Text="Bilgiler toplanıyor…"/>
+                </StackPanel>
+            </DockPanel>
+
+            <UniformGrid Columns="4" Margin="-6,20,-6,0">
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <StackPanel>
+                        <TextBlock Text="İşlemci" Style="{StaticResource Muted}"/>
+                        <TextBlock x:Name="CpuValue" Text="–" FontSize="28" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                        <TextBlock x:Name="CpuSub" Style="{StaticResource Muted}" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                        <c:Sparkline x:Name="CpuSpark" Height="38" Margin="0,12,0,0" Stroke="{StaticResource AccentBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <StackPanel>
+                        <TextBlock Text="Bellek (RAM)" Style="{StaticResource Muted}"/>
+                        <TextBlock x:Name="RamValue" Text="–" FontSize="28" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                        <TextBlock x:Name="RamSub" Style="{StaticResource Muted}" FontSize="12"/>
+                        <c:Sparkline x:Name="RamSpark" Height="38" Margin="0,12,0,0" Stroke="{StaticResource PurpleBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <StackPanel>
+                        <TextBlock x:Name="DiskLabel" Text="Sistem diski" Style="{StaticResource Muted}"/>
+                        <TextBlock x:Name="DiskValue" Text="–" FontSize="28" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                        <TextBlock x:Name="DiskSub" Style="{StaticResource Muted}" FontSize="12"/>
+                        <ProgressBar x:Name="DiskBar" Maximum="100" Margin="0,26,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <StackPanel>
+                        <TextBlock Text="Güç" Style="{StaticResource Muted}"/>
+                        <TextBlock x:Name="PowerValue" Text="–" FontSize="28" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                        <TextBlock x:Name="PowerSub" Style="{StaticResource Muted}" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock x:Name="UptimeText" Style="{StaticResource Muted}" FontSize="12" Margin="0,20,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Grid Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*"/>
+                    <ColumnDefinition Width="2*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,12,0" VerticalAlignment="Top" Padding="22,18">
+                    <StackPanel>
+                        <DockPanel>
+                            <TextBlock x:Name="AdviceCount" DockPanel.Dock="Right" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
+                            <TextBlock Text="Yapılacaklar" Style="{StaticResource H2}"/>
+                        </DockPanel>
+                        <TextBlock x:Name="AdviceLoading" Text="Sistem inceleniyor, birkaç saniye sürer…" Style="{StaticResource Muted}" Margin="0,14,0,4" TextWrapping="Wrap"/>
+                        <ItemsControl x:Name="AdviceList" Margin="0,4,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="0,14">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="30"/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" Foreground="{Binding Brush}"
+                                                       VerticalAlignment="Top" Margin="0,1,0,0"/>
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13.5" TextWrapping="Wrap"/>
+                                                <TextBlock Text="{Binding Detail}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,5,0,0" LineHeight="20"/>
+                                                <ItemsControl ItemsSource="{Binding Actions}" Margin="0,10,0,0" Visibility="{Binding ActionsVisibility}">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <WrapPanel/>
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Button Content="{Binding Text}" Command="{Binding Command}" Margin="0,0,8,4" Padding="12,5"/>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource Card}" VerticalAlignment="Top" Padding="22,18">
+                    <StackPanel>
+                        <TextBlock Text="Donanım" Style="{StaticResource H2}"/>
+                        <ItemsControl x:Name="HardwareList" Margin="0,6,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,10,0,4">
+                                        <TextBlock Text="{Binding Label}" Style="{StaticResource Muted}" FontSize="12"/>
+                                        <TextBlock Text="{Binding Value}" TextWrapping="Wrap" Margin="0,2,0,0" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Note}" Foreground="{Binding NoteBrush}" FontSize="12" TextWrapping="Wrap"
+                                                   Margin="0,2,0,0" Visibility="{Binding NoteVisibility}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
